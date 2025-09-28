@@ -1,0 +1,11 @@
+-- Rodar bancos no docker
+docker-compose up -d
+
+-- Parar bancos no docker
+docker-compose down
+
+-- Para adicionar o boss ao projeto
+boss init -q
+
+-- para instalar o horse no projeto
+boss instal horse

@@ -1,0 +1,38 @@
+services:
+  postgres_service:
+    image: postgres:latest
+    container_name: postgres_container
+    restart: always
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postdba
+      POSTGRES_DB: shopping
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    ports:
+      - 5432:5432
+    networks:
+      - compose_network
+
+  pgadmin_service:
+    image: dpage/pgadmin4:latest
+    container_name: pgadmin4_container
+    restart: always
+    environment:
+      PGADMIN_DEFAULT_EMAIL: viniciuss.sanchez@gmail.com
+      PGADMIN_DEFAULT_PASSWORD: admin123
+    volumes:
+      - pgadmin4_data:/var/lib/pgadmin
+    ports:
+      - 80:80
+    networks:
+      - compose_network
+    depends_on:
+      - postgres_service    
+
+networks: 
+  compose_network:
+
+volumes:
+  postgres_data:
+  pgadmin4_data:
